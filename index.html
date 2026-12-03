@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trạm Tập Trung Nhí ADHD — Vui Học Cùng Cô &amp; Bé (4–6 Tuổi)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #1E293B;
+      --muted: #64748B;
+      --blue: #38BDF8;
+      --blue-dark: #0284C7;
+      --green: #34D399;
+      --green-dark: #059669;
+      --amber: #FBBF24;
+      --amber-dark: #D97706;
+      --coral: #FB7185;
+      --coral-dark: #E11D48;
+      --purple: #A78BFA;
+      --purple-dark: #7C3AED;
+    }
+    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #DDF2FF 0%, #FFFDF7 55%, #E7F9EE 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .title-font { font-family: 'Baloo 2', 'Nunito', sans-serif; }
+
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 120; }
+
+    .app-shell {
+      width: 100%; max-width: 890px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 36px; border: 4px solid #FFFFFF;
+      box-shadow: 0 20px 50px rgba(14, 116, 144, 0.12), 0 8px 0 #BAE6FD;
+      padding: 20px 24px 26px; position: relative;
+    }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 18px; padding-bottom: 14px; border-bottom: 3px dotted #CBD5E1;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mascot-badge {
+      width: 58px; height: 58px; border-radius: 22px;
+      background: linear-gradient(135deg, #FEF08A, #FDE047);
+      border: 3px solid #F59E0B; box-shadow: 0 4px 0 #D97706;
+      display: grid; place-items: center; font-size: 32px;
+      animation: floatBob 3s ease-in-out infinite;
+    }
+    @keyframes floatBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+    .brand h1 { margin: 0; font-size: 1.55rem; color: #0F172A; line-height: 1.15; }
+    .brand p { margin: 2px 0 0; font-size: 0.88rem; color: var(--muted); font-weight: 700; }
+
+    .hud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hud-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px; font-weight: 900; font-size: 1rem; border: 3px solid;
+    }
+    .hud-stars { background: #FEF9C3; border-color: #FACC15; color: #92400E; }
+    .hud-time { background: #E0F2FE; border-color: #7DD3FC; color: #0369A1; }
+    .hud-lvl { background: #EDE9FE; border-color: #C4B5FD; color: #5B21B6; }
+
+    .icon-btn {
+      width: 48px; height: 48px; border-radius: 16px; border: 3px solid #CBD5E1;
+      background: #F8FAFC; font-size: 22px; cursor: pointer;
+      display: grid; place-items: center; box-shadow: 0 4px 0 #CBD5E1;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .icon-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #CBD5E1; }
+
+    .btn {
+      border: none; cursor: pointer; font-family: inherit; font-weight: 900;
+      border-radius: 22px; padding: 14px 24px; font-size: 1.12rem;
+      min-height: 60px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+    .btn:active { transform: translateY(5px); }
+    .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 6px 0 var(--blue-dark); }
+    .btn-blue:active { box-shadow: 0 1px 0 var(--blue-dark); }
+    .btn-green { background: var(--green); color: #064E3B; box-shadow: 0 6px 0 var(--green-dark); }
+    .btn-green:active { box-shadow: 0 1px 0 var(--green-dark); }
+    .btn-amber { background: var(--amber); color: #78350F; box-shadow: 0 6px 0 var(--amber-dark); }
+    .btn-amber:active { box-shadow: 0 1px 0 var(--amber-dark); }
+    .btn-coral { background: var(--coral); color: #fff; box-shadow: 0 6px 0 var(--coral-dark); }
+    .btn-coral:active { box-shadow: 0 1px 0 var(--coral-dark); }
+    .btn-soft {
+      background: #F1F5F9; color: var(--text); box-shadow: 0 4px 0 #CBD5E1;
+      min-height: 46px; padding: 8px 16px; font-size: 0.95rem; border-radius: 16px;
+    }
+    .btn-soft:active { transform: translateY(3px); box-shadow: 0 1px 0 #CBD5E1; }
+
+    /* Home Map */
+    .welcome-strip {
+      background: linear-gradient(135deg, #E0F2FE, #F0FDF4);
+      border: 3px solid #BAE6FD; border-radius: 24px;
+      padding: 12px 18px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .welcome-text { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1rem; color: #0C4A6E; }
+
+    .island-group { margin-bottom: 18px; }
+    .island-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 999px; font-weight: 900; font-size: 0.88rem; margin-bottom: 10px;
+    }
+    .b-s1 { background: #DCFCE7; color: #166534; border: 2px solid #86EFAC; }
+    .b-s2 { background: #E0F2FE; color: #075985; border: 2px solid #7DD3FC; }
+    .b-s3 { background: #EDE9FE; color: #5B21B6; border: 2px solid #C4B5FD; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .island-card {
+      border-radius: 28px; padding: 18px 16px; cursor: pointer;
+      border: 3px solid; text-align: center; position: relative;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .island-card:hover { transform: translateY(-4px) scale(1.01); }
+    .island-card:active { transform: translateY(4px) scale(0.98); }
+    .lvl-tag {
+      position: absolute; top: 10px; right: 12px;
+      background: #fff; border: 2px solid #CBD5E1; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 900; padding: 2px 9px; color: #475569;
+    }
+
+    .c-snail { background: #F0FDF4; border-color: #4ADE80; box-shadow: 0 7px 0 #22C55E; }
+    .c-rocket { background: #FFFBEB; border-color: #FBBF24; box-shadow: 0 7px 0 #D97706; }
+    .c-traffic { background: #EFF6FF; border-color: #60A5FA; box-shadow: 0 7px 0 #2563EB; }
+    .c-detective { background: #FFF1F2; border-color: #FB7185; box-shadow: 0 7px 0 #E11D48; }
+    .c-schedule { background: #F5F3FF; border-color: #A78BFA; box-shadow: 0 7px 0 #7C3AED; }
+
+    .card-art {
+      width: 78px; height: 78px; border-radius: 26px; background: #fff;
+      display: grid; place-items: center; font-size: 46px;
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,0.06);
+    }
+    .island-card h3 { margin: 2px 0 0; font-size: 1.2rem; color: #0F172A; }
+    .island-card p { margin: 0; font-size: 0.88rem; color: #475569; font-weight: 700; }
+
+    /* Play Arena */
+    .hidden { display: none !important; }
+    .arena {
+      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+      border: 3px solid #E2E8F0; border-radius: 30px;
+      padding: 18px; min-height: 465px;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 12px;
+      position: relative; overflow: hidden;
+    }
+    .arena-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .progress-dots { display: flex; gap: 6px; align-items: center; }
+    .p-dot {
+      width: 24px; height: 24px; border-radius: 50%; background: #E2E8F0;
+      border: 2px solid #CBD5E1; display: grid; place-items: center; font-size: 12px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .p-dot.done { background: #FDE047; border-color: #EAB308; transform: scale(1.15); }
+
+    .voice-bubble {
+      background: #E0F2FE; border: 2px solid #7DD3FC; border-radius: 20px;
+      padding: 10px 16px; display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 800; color: #0C4A6E; font-size: 1rem; cursor: pointer;
+    }
+    .feedback-pill {
+      padding: 12px 22px; border-radius: 20px; font-weight: 900; font-size: 1.05rem;
+      border: 3px solid #E2E8F0; background: #fff; text-align: center; transition: all 0.2s ease;
+    }
+    .fb-ok { background: #DCFCE7; border-color: #22C55E; color: #14532D; transform: scale(1.03); }
+    .fb-gentle { background: #FEF3C7; border-color: #F59E0B; color: #78350F; }
+    @keyframes wobble { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
+    .wobble { animation: wobble 0.32s ease; }
+
+    /* Victory Celebration Overlay */
+    .win-overlay {
+      position: absolute; inset: 0; background: rgba(255, 253, 247, 0.95);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; padding: 24px; z-index: 20; text-align: center;
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .win-trophy { font-size: 86px; animation: trophyBounce 0.7s ease-in-out infinite alternate; }
+    @keyframes trophyBounce { from{transform:scale(1) rotate(-4deg)} to{transform:scale(1.16) rotate(4deg)} }
+    .win-stars { font-size: 38px; letter-spacing: 6px; }
+
+    /* Game 1 */
+    .race-track {
+      width: 100%; max-width: 520px; height: 54px; background: #DCFCE7;
+      border: 3px solid #4ADE80; border-radius: 999px; position: relative;
+      display: flex; align-items: center; padding: 0 16px; margin: 4px auto 10px;
+    }
+    .race-snail { font-size: 34px; position: absolute; left: 10px; transition: left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .race-flag { position: absolute; right: 14px; font-size: 28px; }
+    .tempo-stage { position: relative; width: 200px; height: 200px; display: grid; place-items: center; margin: 4px auto 10px; }
+    .tempo-zone {
+      border-radius: 50%; border: 12px solid #86EFAC; background: rgba(220, 252, 231, 0.35); position: absolute;
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+    .tempo-orb {
+      width: 96px; height: 96px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #7DD3FC, #0284C7);
+      display: grid; place-items: center; font-size: 40px;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25); will-change: transform;
+    }
+
+    /* Game 2 */
+    .wait-banner {
+      background: #FEF3C7; border: 3px solid #F59E0B; color: #92400E;
+      padding: 8px 22px; border-radius: 999px; font-size: 1.25rem; font-weight: 900;
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px;
+    }
+    .rocket-stage { display: flex; align-items: center; justify-content: center; gap: 26px; flex-wrap: wrap; margin: 4px 0 12px; }
+    .fuel-bar-wrap {
+      width: 44px; height: 168px; background: #E2E8F0; border-radius: 999px;
+      border: 3px solid #94A3B8; padding: 4px; display: flex; align-items: flex-end; overflow: hidden;
+    }
+    .fuel-fill { width: 100%; height: 0%; border-radius: 999px; background: linear-gradient(180deg, #34D399, #38BDF8); transition: height 0.9s linear; }
+    .breath-orb {
+      width: 174px; height: 174px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FEF9C3, #BAE6FD);
+      border: 6px solid #38BDF8; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: transform 2s ease-in-out; box-shadow: 0 12px 28px rgba(56, 189, 248, 0.22);
+    }
+    .breath-orb.inhale { transform: scale(1.14); }
+    .rocket-fly { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); transform: translateY(-220px) scale(1.25); }
+
+    /* Game 3 */
+    .traffic-layout { display: flex; align-items: center; justify-content: center; gap: 26px; flex-wrap: wrap; margin: 8px 0; }
+    .traffic-pole {
+      background: #334155; padding: 14px; border-radius: 26px; border: 4px solid #1E293B;
+      display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 0 #0F172A;
+    }
+    .lamp { width: 54px; height: 54px; border-radius: 50%; background: #475569; border: 3px solid #1E293B; transition: all 0.15s ease; }
+    .lamp.red.on { background: #FB7185; box-shadow: 0 0 22px #FB7185; }
+    .lamp.green.on { background: #4ADE80; box-shadow: 0 0 22px #4ADE80; }
+    .signal-card {
+      width: 156px; height: 156px; border-radius: 32px; border: 4px solid #CBD5E1;
+      background: #fff; display: flex; align-items: center; justify-content: center; font-size: 72px;
+    }
+    .signal-card.go { background: #DCFCE7; border-color: #22C55E; }
+    .signal-card.stop { background: #FFE4E6; border-color: #FB7185; }
+    .road-track {
+      width: 100%; max-width: 480px; height: 46px; background: #E2E8F0;
+      border-radius: 999px; border: 3px dashed #94A3B8; position: relative; margin: 4px auto 10px;
+    }
+    .road-car { font-size: 32px; position: absolute; top: 3px; left: 10px; transition: left 0.4s ease; }
+
+    /* Game 4 */
+    .target-slots { display: flex; gap: 10px; justify-content: center; margin: 4px 0 10px; }
+    .t-slot {
+      width: 48px; height: 48px; border-radius: 14px; background: #F1F5F9;
+      border: 2px dashed #94A3B8; display: grid; place-items: center; font-size: 26px; opacity: 0.45;
+    }
+    .t-slot.lit { opacity: 1; background: #FEF9C3; border-style: solid; border-color: #FACC15; transform: scale(1.1); }
+    .detective-grid { display: grid; gap: 12px; justify-content: center; margin: 8px auto; }
+    .d-tile {
+      width: 74px; height: 74px; border-radius: 22px; background: #fff;
+      border: 3px solid #CBD5E1; box-shadow: 0 5px 0 #CBD5E1;
+      font-size: 38px; cursor: pointer; display: grid; place-items: center;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .d-tile:active { transform: translateY(3px); }
+    .d-tile.found { background: #DCFCE7; border-color: #22C55E; box-shadow: none; transform: scale(0.92); }
+
+    /* Game 5 */
+    .seq-slots { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 8px 0 14px; }
+    .seq-box {
+      width: 118px; height: 122px; border-radius: 24px; border: 3px dashed #94A3B8;
+      background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.9rem; color: var(--muted); padding: 6px;
+    }
+    .seq-box.filled {
+      border-style: solid; border-color: #22C55E; background: #DCFCE7; color: #064E3B;
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popIn { 0%{transform:scale(0.8)} 100%{transform:scale(1)} }
+    .seq-arrow { font-size: 26px; color: #94A3B8; font-weight: 900; }
+    .seq-choices { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .seq-card {
+      width: 124px; min-height: 116px; border-radius: 24px; border: 3px solid #60A5FA;
+      background: #EFF6FF; box-shadow: 0 6px 0 #3B82F6; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 8px; font-weight: 900; font-size: 0.92rem; gap: 4px;
+    }
+    .seq-card:active { transform: translateY(4px); box-shadow: 0 2px 0 #3B82F6; }
+    .seq-card.used { opacity: 0.25; pointer-events: none; box-shadow: none; }
+
+    /* Modals & Guide */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: grid; place-items: center; padding: 16px; z-index: 60; backdrop-filter: blur(3px);
+    }
+    .modal {
+      background: #fff; border-radius: 30px; max-width: 680px; width: 100%;
+      padding: 24px; border: 4px solid #E2E8F0; max-height: 90vh; overflow-y: auto;
+    }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin: 14px 0; }
+    .stat-box { background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 20px; padding: 12px; text-align: center; }
+    .stat-val { font-size: 1.65rem; font-weight: 900; color: #0284C7; }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); font-weight: 800; }
+
+    .guide-item {
+      background: #F8FAFC; border: 2px solid #CBD5E1; border-radius: 20px;
+      padding: 14px 16px; margin-bottom: 10px;
+    }
+    .guide-item h4 { margin: 0 0 6px; font-size: 1.02rem; color: #0369A1; }
+    .guide-item p { margin: 0; font-size: 0.94rem; line-height: 1.5; color: #1E293B; }
+    .card-intro-btn {
+      margin-top: 4px; background: rgba(255,255,255,0.9); border: 2px solid #CBD5E1;
+      border-radius: 14px; padding: 6px 12px; font-size: 0.82rem; font-weight: 800;
+      color: #0F172A; cursor: pointer; font-family: inherit;
+    }
+    .card-intro-btn:hover { background: #E0F2FE; border-color: #38BDF8; }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+  <div class="app-shell">
+    <header>
+      <div class="brand">
+        <div class="mascot-badge">🦉</div>
+        <div>
+          <h1>Trạm Tập Trung Nhí ADHD</h1>
+          <p>Cô &amp; bé cùng phiêu lưu (4–6 tuổi)</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="hud-pill hud-stars">⭐ <span id="starCount">0</span></div>
+        <div class="hud-pill hud-time">☀️ <span id="sessionClock">05:00</span></div>
+        <button class="icon-btn" onclick="toggleSound()" id="soundBtn" title="Bật/Tắt âm thanh">🔊</button>
+        <button class="icon-btn" onclick="openDashboard()" title="Bảng theo dõi dữ liệu can thiệp">👩‍🏫</button>
+      </div>
+    </header>
+
+    <!-- HOME ADVENTURE MAP -->
+    <main id="homeScreen">
+      <div class="welcome-strip">
+        <div class="welcome-text">
+          <span style="font-size:28px;">👋</span>
+          <span>Chào bé! Cô và bé cùng đi qua 3 đảo, mỗi trò có 3 màn để gom thật nhiều sao nhé!</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-soft" onclick="speak('Chào bé! Cô và bé cùng đi qua ba đảo để gom thật nhiều sao nhé!')">🔊 Nghe cô đọc</button>
+        </div>
+      </div>
+
+      <div class="island-group">
+        <span class="island-badge b-s1">🌿 Đảo 1: Hạ Nhiệt &amp; Bình Tĩnh</span>
+        <div class="cards-grid">
+          <div class="island-card c-snail" onclick="startGame(1, 1)">
+            <span class="lvl-tag">3 Màn</span>
+            <div class="card-art">🐌</div>
+            <h3>1. Ốc Sên Về Đích</h3>
+            <p>Chạm thật chậm theo nhịp xanh</p>
+            <button class="card-intro-btn" onclick="event.stopPropagation(); openGameIntro(1)">📘 Giới thiệu &amp; Mô hình</button>
+          </div>
+          <div class="island-card c-rocket" onclick="startGame(2, 1)">
+            <span class="lvl-tag">3 Màn</span>
+            <div class="card-art">🚀</div>
+            <h3>2. Phóng Tên Lửa</h3>
+            <p>Thở bong bóng &amp; đợi nạp năng lượng</p>
+            <button class="card-intro-btn" onclick="event.stopPropagation(); openGameIntro(2)">📘 Giới thiệu &amp; Mô hình</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="island-group">
+        <span class="island-badge b-s2">⚡ Đảo 2: Siêu Anh Hùng Tập Trung</span>
+        <div class="cards-grid">
+          <div class="island-card c-traffic" onclick="startGame(3, 1)">
+            <span class="lvl-tag">3 Màn</span>
+            <div class="card-art">🚦</div>
+            <h3>3. Đèn Giao Thông</h3>
+            <p>Xanh thì chạy, Đỏ phanh tay!</p>
+            <button class="card-intro-btn" onclick="event.stopPropagation(); openGameIntro(3)">📘 Giới thiệu &amp; Mô hình</button>
+          </div>
+          <div class="island-card c-detective" onclick="startGame(4, 1)">
+            <span class="lvl-tag">3 Màn</span>
+            <div class="card-art">🔍</div>
+            <h3>4. Thám Tử Kính Lúp</h3>
+            <p>Tìm đúng đồ vật giữa đám đông</p>
+            <button class="card-intro-btn" onclick="event.stopPropagation(); openGameIntro(4)">📘 Giới thiệu &amp; Mô hình</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="island-group" style="margin-bottom:0">
+        <span class="island-badge b-s3">🧩 Đảo 3: Em Làm Việc Giỏi</span>
+        <div class="cards-grid">
+          <div class="island-card c-schedule" onclick="startGame(5, 1)">
+            <span class="lvl-tag">3 Màn</span>
+            <div class="card-art">🧩</div>
+            <h3>5. Hoạt Động 3 Bước</h3>
+            <p>Chọn đúng thứ tự 1 → 2 → 3</p>
+            <button class="card-intro-btn" onclick="event.stopPropagation(); openGameIntro(5)">📘 Giới thiệu &amp; Mô hình</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- PLAY ARENA -->
+    <section id="arenaScreen" class="arena hidden">
+      <div class="arena-bar">
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-soft" onclick="goHome()">🏠 Trang chính</button>
+          <button class="btn btn-soft" onclick="openGameIntro(currentGame)" title="Xem mục tiêu ADHD và mô hình tích hợp của bài tập này">📘 Giới thiệu bài tập</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="hud-pill hud-lvl" id="levelBadge">Màn 1/3</span>
+          <h2 id="arenaTitle" style="margin:0; font-size:1.22rem;"></h2>
+        </div>
+        <div id="progressDots" class="progress-dots"></div>
+      </div>
+
+      <div id="voicePrompt" class="voice-bubble" onclick="replayVoice()">
+        <span>🔊</span><span id="voiceText">Nghe cô hướng dẫn</span>
+      </div>
+
+      <div id="arenaBody" style="width:100%;"></div>
+      <div id="feedbackBox" class="feedback-pill">✨ Cô và bé cùng bắt đầu nào!</div>
+
+      <!-- VICTORY CELEBRATION OVERLAY -->
+      <div id="winOverlay" class="win-overlay hidden">
+        <div class="win-trophy">🏆</div>
+        <div class="win-stars">⭐⭐⭐</div>
+        <h2 id="winTitle" style="margin:0; font-size:1.8rem; color:#0F172A;">Cô khen bé giỏi quá!</h2>
+        <p id="winSub" style="margin:0; font-size:1.08rem; font-weight:800; color:#059669;"></p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
+          <button class="btn btn-green" id="nextLevelBtn" onclick="goNextLevel()">🚀 Chơi Màn Tiếp Theo!</button>
+          <button class="btn btn-soft" onclick="goHome()">🏠 Về Đảo Chính</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PER-GAME ACADEMIC INTRO MODAL (Sinh viên VB2 trình bày cho Giảng viên) -->
+  <div id="guideModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 id="introModalTitle" style="margin:0; color:#0F172A;">📘 Giới thiệu Bài tập</h2>
+        <button class="btn btn-soft" onclick="closeModals()">✖️</button>
+      </div>
+      <div id="guideContent"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap;">
+        <button class="btn btn-green hidden" id="introPlayBtn" onclick="playFromIntro()">🎮 Chơi thử bài tập này</button>
+        <button class="btn btn-blue" onclick="closeModals()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="margin:0;">📊 Góc Cha Mẹ &amp; Giáo Viên</h2>
+        <button class="btn btn-soft" onclick="closeModals()">✖️</button>
+      </div>
+      <p style="color:var(--muted); font-size:0.9rem;">Lưu 100% cục bộ trên máy (<code>localStorage</code>), bảo mật tuyệt đối dữ liệu của bé.</p>
+
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-val" id="stStars">0</div><div class="stat-lbl">⭐ Sao tích lũy</div></div>
+        <div class="stat-box"><div class="stat-val" id="stDone">0</div><div class="stat-lbl">✅ Màn hoàn thành</div></div>
+        <div class="stat-box"><div class="stat-val" id="stImpulse" style="color:#E11D48;">0</div><div class="stat-lbl">⚡ Lần bấm vội</div></div>
+        <div class="stat-box"><div class="stat-val" id="stRt">-</div><div class="stat-lbl">⏱️ Phản xạ TB (ms)</div></div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0;">
+        <strong>Độ khó mặc định:</strong>
+        <button class="btn btn-green" id="diffEasyBtn" onclick="setDifficulty('easy')">Dễ (4–5t)</button>
+        <button class="btn btn-soft" id="diffMedBtn" onclick="setDifficulty('medium')">Vừa (5–6t)</button>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0;">
+        <strong>Giới hạn màn hình:</strong>
+        <button class="btn btn-soft" onclick="setSessionMinutes(5)">5 phút</button>
+        <button class="btn btn-soft" onclick="setSessionMinutes(10)">10 phút</button>
+        <button class="btn btn-amber" onclick="triggerBreakScreen()">🧪 Demo Hết Giờ</button>
+      </div>
+
+      <div style="margin-top:16px; display:flex; justify-content:space-between;">
+        <button class="btn btn-coral" onclick="resetStats()">🗑️ Xóa dữ liệu</button>
+        <button class="btn btn-blue" onclick="closeModals()">Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN-TIME GUARD -->
+  <div id="breakModal" class="modal-backdrop hidden">
+    <div class="modal" style="text-align:center; background:#FFFBEB; border-color:#F59E0B;">
+      <div style="font-size:74px;">🤸‍♂️🌿💧</div>
+      <h2 style="color:#92400E;">Hết giờ màn hình rồi!</h2>
+      <p style="font-size:1.1rem; font-weight:700;">Cô và bé cùng nghỉ mắt, làm 3 việc nhỏ nhé:</p>
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:18px 0;">
+        <div class="hud-pill hud-stars">1️⃣ Vươn vai cao</div>
+        <div class="hud-pill hud-time">2️⃣ Uống ngụm nước</div>
+        <div class="hud-pill" style="background:#DCFCE7; border-color:#4ADE80; color:#166534;">3️⃣ High-Five 🙌</div>
+      </div>
+      <button class="btn btn-green" onclick="resumeAfterBreak()">Bắt đầu phiên mới (5 phút)</button>
+    </div>
+  </div>
+
+  <script>
+    const GAME_INTROS = {
+      1: {
+        title: '🐌 Bài tập 1: Ốc Sên Về Đích',
+        intro: 'Trẻ quan sát vòng tròn trung tâm nở to dần theo nhịp chậm và chỉ chạm nút khi vòng tròn chạm đúng viền xanh mục tiêu để đưa Ốc Sên về đích. Qua 3 màn chơi, kích thước vòng đích và tốc độ nhịp thay đổi ngẫu nhiên qua từng lượt nhằm loại bỏ thói quen bấm theo quán tính.',
+        goal: 'Hỗ trợ trẻ ADHD 4–6 tuổi giảm trạng thái tăng động vận động quá mức, điều chỉnh tốc độ đáp ứng tay–mắt và rèn khả năng kiểm soát hành vi bấm vội trước khi hoàn tất quan sát.',
+        models: 'Tích hợp <strong>Mô hình DIR/Floortime &amp; Năng lực FEDC (Năng lực 1: Tự điều hòa)</strong> kết hợp <strong>Điều hòa Cảm giác – Nhịp Vận động (OT/Sensory Tempo)</strong> và <strong>ABA củng cố tích cực</strong>. Nhịp chậm giúp hệ thần kinh trẻ hạ hưng phấn nền trước khi thực hiện nhiệm vụ nhận thức; mỗi nhịp đúng được thưởng sao ngay lập tức mà không phạt khi bấm vội.',
+        ethics: 'Không sử dụng âm thanh chói tai hay trừ điểm khi trẻ bấm sớm; dữ liệu số lần bấm vội được ghi nhận cục bộ để giảng viên/nhà chuyên môn đánh giá mức độ điều chỉnh nhịp vận động.'
+      },
+      2: {
+        title: '🚀 Bài tập 2: Phóng Tên Lửa',
+        intro: 'Mỗi màn chơi hiển thị nổi bật khoảng thời gian chờ (5 giây → 7 giây → 10 giây) cùng cột nhiên liệu dâng cao dần và vòng tròn hướng dẫn nhịp thở sâu “Hít vào – Thở ra”. Trẻ phải giữ tay không bấm cho đến khi bình nhiên liệu đầy 100% mới kích hoạt nút phóng tên lửa.',
+        goal: 'Can thiệp trực tiếp vào tình trạng ác cảm với sự chờ đợi (delay aversion), tính nôn nóng và khó trì hoãn phần thưởng ở trẻ ADHD 4–6 tuổi — giúp trẻ chuyển hóa khoảng thời gian chờ thành trạng thái tự điều hòa bình tĩnh.',
+        models: 'Tích hợp <strong>Kỹ thuật Tự điều hòa hơi thở (Self-Regulation)</strong>, <strong>Năng lực FEDC 1 (Phục hồi và giữ bình tĩnh)</strong> và <strong>Nguyên tắc Củng cố hành vi chờ đợi của ABA</strong>. Việc trực quan hóa thời gian bằng cột năng lượng giúp trẻ 4–6 tuổi chưa có khái niệm thời gian trừu tượng vẫn duy trì được động lực chờ đợi.',
+        ethics: 'Thời gian chờ được chia bậc vừa sức (5–10 giây), tuyệt đối không ép buộc trẻ ngồi bất động lâu; người hướng dẫn đồng hành điều hòa hơi thở cùng trẻ.'
+      },
+      3: {
+        title: '🚦 Bài tập 3: Đèn Giao Thông',
+        intro: 'Trò chơi mô phỏng trụ đèn giao thông xen kẽ giữa Đèn Xanh (bấm “ĐI THÔI!”) và Đèn Đỏ (phanh tay không bấm, đợi đèn tự chuyển). Trước mỗi lượt mới, đèn nháy tắt 240ms để trẻ nhận diện rõ ràng kể cả khi hai lượt liên tiếp cùng màu. Độ khó tăng theo 3 màn với số lượt chuyển đổi từ 4, 6 lên 8 lượt.',
+        goal: 'Thực hiện mục tiêu trọng tâm nhất của kế hoạch can thiệp: Rèn <strong>ức chế xung động (Inhibitory Control)</strong> — giúp trẻ ADHD 4–6 tuổi hình thành cơ chế “dừng lại” trước tín hiệu ngăn thay vì phản ứng bốc đồng theo đà.',
+        models: 'Tích hợp <strong>Nghiệm thức Tâm lý học Nhận thức Go/No-Go</strong> với <strong>ABA Kiểm soát tiền đề &amp; Không trừng phạt</strong>. Tín hiệu màu và biểu tượng bàn tay dừng giúp trẻ mầm non hiểu luật tức thì không cần đọc chữ; Dashboard đo chính xác hai chỉ số lâm sàng: thời gian phản xạ (ms) và số lần bấm nhầm đèn đỏ.',
+        ethics: 'Áp dụng nguyên tắc không trừng phạt (non-aversive): khi trẻ bấm nhầm đèn đỏ, hệ thống chỉ rung nhẹ và nhắc tích cực, không trừ sao nhằm bảo vệ sự tự tin của trẻ.'
+      },
+      4: {
+        title: '🔍 Bài tập 4: Thám Tử Kính Lúp',
+        intro: 'Trẻ tìm đủ số lượng đối tượng mục tiêu nằm xen kẽ giữa các hình ảnh gây nhiễu trên lưới 3×3 hoặc 4×4. Mỗi màn chơi thay đổi đối tượng tìm kiếm hoàn toàn khác biệt (Màn 1: Ngôi Sao ⭐; Màn 2: Quả Táo 🍎; Màn 3: Bạn Cá 🐟) với các hình nhiễu tách biệt để tránh nhầm lẫn thị giác.',
+        goal: 'Cải thiện <strong>chú ý chọn lọc thị giác (Selective Attention)</strong>, khả năng lọc yếu tố gây xao nhãng và rèn kỹ năng chuyển dịch tập trung (Set-Shifting) khi đổi mục tiêu qua từng màn cho trẻ ADHD 4–6 tuổi.',
+        models: 'Tích hợp <strong>Huấn luyện Chức năng Điều hành (Cognitive Attention Training)</strong> và <strong>ABA Chia nhỏ nhiệm vụ – Nâng bậc độ khó (Task Analysis)</strong>. Cấu trúc chuyển từ lưới 3×3 (2 mục tiêu) lên 4×4 (4 mục tiêu) giúp trẻ đạt thành công từng bước trước khi tăng mật độ nhiễu.',
+        ethics: 'Bảng màu pastel dịu mắt, kích thước ô chạm lớn (74×74px) phù hợp vận động tinh lứa tuổi 4–6, tránh gây mỏi mắt hoặc quá tải kích thích thị giác.'
+      },
+      5: {
+        title: '🧩 Bài tập 5: Hoạt Động 3 Bước',
+        intro: 'Trẻ chọn lần lượt 3 thẻ tranh theo đúng trình tự thời gian 1 → 2 → 3 cho 3 tình huống sinh hoạt quen thuộc qua 3 màn: (1) Thức dậy – Đánh răng – Đi học; (2) Chơi xong – Cất đồ chơi – Rửa tay; (3) Rửa tay – Ăn cơm – Ngủ trưa.',
+        goal: 'Chuyển giao năng lực tập trung và tự điều chỉnh vừa rèn ở các bài trước vào kỹ năng <strong>lập kế hoạch và tổ chức trình tự sinh hoạt hằng ngày</strong>, khắc phục tình trạng hay quên và làm việc lộn xộn ở trẻ ADHD 4–6 tuổi.',
+        models: 'Tích hợp <strong>Lịch trình trực quan &amp; Phân tích nhiệm vụ (Visual Schedule &amp; Task Analysis – ABA)</strong> với <strong>Lập kế hoạch nhận thức – vận động (Motor/Cognitive Planning – DIR/Floortime)</strong>. Giới hạn đúng 3 bước phù hợp dung lượng trí nhớ làm việc của trẻ mầm non.',
+        ethics: 'Sử dụng hình ảnh sinh hoạt gần gũi, thao tác chạm đơn giản thay cho kéo-thả phức tạp; khuyến khích trẻ liên hệ và thực hành lại ngay trong đời sống thực tế cùng giáo viên/gia đình.'
+      }
+    };
+
+    const DEFAULT_STATS = { stars: 0, completed: 0, impulsiveTaps: 0, rtSum: 0, rtCount: 0, difficulty: 'easy' };
+    let stats = JSON.parse(localStorage.getItem('adhd_hub_stats') || 'null') || { ...DEFAULT_STATS };
+    let soundOn = true;
+    let currentGame = 0, currentLevel = 1;
+    const MAX_LEVEL = 3;
+    let activeTimers = [], rafId = null;
+    let sessionSeconds = 300, sessionLimitMins = 5;
+    let currentVoiceLine = '';
+
+    function saveStats() {
+      localStorage.setItem('adhd_hub_stats', JSON.stringify(stats));
+      document.getElementById('starCount').textContent = stats.stars;
+    }
+    saveStats();
+
+    // --- VOICE (CÔ & BÉ) + AUDIO ---
+    function speak(text) {
+      currentVoiceLine = text;
+      if (!soundOn || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'vi-VN'; u.rate = 0.94; u.pitch = 1.08;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    function replayVoice() { if (currentVoiceLine) speak(currentVoiceLine); }
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let ctx = null;
+    function playTone(freq = 523.25, dur = 0.16, type = 'sine') {
+      if (!soundOn) return;
+      try {
+        if (!ctx) ctx = new AudioCtx();
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.12, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+    function playWinFanfare() {
+      [523, 659, 784, 1046, 1318].forEach((n, i) => setTimeout(() => playTone(n, 0.22), i * 95));
+    }
+    function playSoftRemind() { playTone(330, 0.16, 'triangle'); }
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+      if (!soundOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    // --- CONFETTI ---
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const c = canvas.getContext('2d');
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      const colors = ['#38BDF8', '#34D399', '#FBBF24', '#FB7185', '#A78BFA', '#FDE047'];
+      function spawnBurst(cx, cy, count) {
+        return Array.from({ length: count }, () => ({
+          x: cx, y: cy,
+          vx: (Math.random() - 0.5) * 18, vy: (Math.random() - 0.85) * 18,
+          r: Math.random() * 8 + 4, col: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI, life: 85
+        }));
+      }
+      let pieces = [
+        ...spawnBurst(canvas.width * 0.3, canvas.height * 0.55, 50),
+        ...spawnBurst(canvas.width * 0.7, canvas.height * 0.55, 50)
+      ];
+      setTimeout(() => pieces.push(...spawnBurst(canvas.width * 0.5, canvas.height * 0.4, 60)), 320);
+
+      function step() {
+        c.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        pieces.forEach(p => {
+          if (p.life <= 0) return;
+          alive = true; p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.life--;
+          c.save(); c.translate(p.x, p.y); c.rotate(p.rot += 0.1);
+          c.fillStyle = p.col; c.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+          c.restore();
+        });
+        if (alive) requestAnimationFrame(step);
+        else c.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // --- SCREEN-TIME GUARD ---
+    setInterval(() => {
+      if (!document.getElementById('breakModal').classList.contains('hidden')) return;
+      sessionSeconds--;
+      if (sessionSeconds <= 0) triggerBreakScreen();
+      else {
+        const m = String(Math.floor(sessionSeconds / 60)).padStart(2, '0');
+        const s = String(sessionSeconds % 60).padStart(2, '0');
+        document.getElementById('sessionClock').textContent = `${m}:${s}`;
+      }
+    }, 1000);
+    function triggerBreakScreen() {
+      clearAllTimers(); closeModals();
+      document.getElementById('breakModal').classList.remove('hidden');
+      speak('Hết giờ màn hình rồi! Cô và bé cùng vươn vai và uống nước nhé!');
+      playWinFanfare();
+    }
+    function resumeAfterBreak() {
+      sessionSeconds = sessionLimitMins * 60;
+      document.getElementById('breakModal').classList.add('hidden');
+      goHome();
+    }
+
+    // --- NAVIGATION & WIN OVERLAY ---
+    function clearAllTimers() {
+      activeTimers.forEach(id => { clearTimeout(id); clearInterval(id); });
+      activeTimers = [];
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+    function goHome() {
+      clearAllTimers();
+      currentGame = 0;
+      document.getElementById('winOverlay').classList.add('hidden');
+      document.getElementById('arenaScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+    }
+    function renderDots(done, total) {
+      document.getElementById('progressDots').innerHTML = Array.from({ length: total }, (_, i) =>
+        `<div class="p-dot ${i < done ? 'done' : ''}">${i < done ? '⭐' : ''}</div>`
+      ).join('');
+    }
+    function setFeedback(msg, kind = '') {
+      const box = document.getElementById('feedbackBox');
+      box.className = 'feedback-pill ' + kind;
+      box.textContent = msg;
+      if (kind === 'fb-gentle') {
+        box.classList.add('wobble');
+        setTimeout(() => box.classList.remove('wobble'), 340);
+      }
+    }
+    function setVoicePrompt(text) {
+      document.getElementById('voiceText').textContent = text;
+      speak(text);
+    }
+    function winLevel(bonusStars = 2) {
+      clearAllTimers();
+      stats.stars += bonusStars; stats.completed += 1; saveStats();
+      playWinFanfare(); launchConfetti();
+      const overlay = document.getElementById('winOverlay');
+      const nextBtn = document.getElementById('nextLevelBtn');
+      const isLast = currentLevel >= MAX_LEVEL;
+      document.getElementById('winTitle').textContent = isLast
+        ? '🎉 Bé chinh phục cả 3 màn rồi!'
+        : `🎉 Cô khen bé qua Màn ${currentLevel}!`;
+      document.getElementById('winSub').textContent = `Bé nhận thêm +${bonusStars} ngôi sao lấp lánh!`;
+      nextBtn.classList.toggle('hidden', isLast);
+      overlay.classList.remove('hidden');
+      speak(isLast
+        ? 'Tuyệt vời! Cô khen bé đã chinh phục hết ba màn rồi!'
+        : `Cô khen bé giỏi quá! Bé nhận thêm ${bonusStars} ngôi sao, mình sang màn tiếp theo nhé!`
+      );
+    }
+    function goNextLevel() {
+      if (currentLevel < MAX_LEVEL) startGame(currentGame, currentLevel + 1);
+      else goHome();
+    }
+
+    function startGame(num, lvl = 1) {
+      clearAllTimers();
+      currentGame = num; currentLevel = lvl;
+      document.getElementById('winOverlay').classList.add('hidden');
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('arenaScreen').classList.remove('hidden');
+      document.getElementById('levelBadge').textContent = `Màn ${lvl}/${MAX_LEVEL}`;
+      if (num === 1) initSnailGame(lvl);
+      if (num === 2) initRocketGame(lvl);
+      if (num === 3) initTrafficGame(lvl);
+      if (num === 4) initDetectiveGame(lvl);
+      if (num === 5) initScheduleGame(lvl);
+    }
+
+    // --- GAME 1: ỐC SÊN VỀ ĐÍCH (Màn sau thay đổi kích thước vòng & nhịp) ---
+    function initSnailGame(lvl) {
+      document.getElementById('arenaTitle').textContent = '🐌 Ốc Sên Về Đích';
+      const maxHits = 2 + lvl; // L1:3, L2:4, L3:5
+      setVoicePrompt(`Màn ${lvl}! Bé đợi Ốc Sên nở to chạm đúng viền vòng xanh rồi mới bấm nhé!`);
+      let hits = 0, canTap = true, currentScale = 0.7;
+      let targetPx = lvl === 1 ? 174 : (lvl === 2 ? 152 : 136);
+      let cyclePeriod = (stats.difficulty === 'easy' ? 2800 : 2250) - (lvl - 1) * 200;
+      let prevWave = 0;
+
+      renderDots(0, maxHits);
+      document.getElementById('arenaBody').innerHTML = `
+        <div class="race-track"><div id="raceSnail" class="race-snail">🐌</div><div class="race-flag">🏁</div></div>
+        <div class="tempo-stage">
+          <div id="tempoZone" class="tempo-zone" style="width:${targetPx}px; height:${targetPx}px;"></div>
+          <div id="snailOrb" class="tempo-orb">🐌</div>
+        </div>
+        <button class="btn btn-green" id="snailBtn" style="min-width:240px; font-size:1.25rem;">👆 CHẠM NHẸ</button>
+      `;
+      setFeedback(lvl === 1 ? '🌿 Bé quan sát nhịp chậm cùng cô nhé...' : '👀 Chú ý! Độ lớn vòng xanh thay đổi mỗi lượt đấy!');
+
+      let cycleStart = performance.now();
+      function randomizeCycle() {
+        if (lvl >= 2) {
+          const sizes = lvl === 2 ? [136, 154, 174] : [122, 144, 168, 184];
+          targetPx = sizes[Math.floor(Math.random() * sizes.length)];
+          const z = document.getElementById('tempoZone');
+          if (z) { z.style.width = targetPx + 'px'; z.style.height = targetPx + 'px'; }
+        }
+        if (lvl === 3) {
+          cyclePeriod = 1900 + Math.floor(Math.random() * 800);
+        }
+      }
+
+      function animate(now) {
+        if (currentGame !== 1) return;
+        const elapsed = now - cycleStart;
+        if (elapsed >= cyclePeriod) {
+          cycleStart = now;
+          canTap = true;
+          randomizeCycle();
+        }
+        const phase = Math.min(1, (now - cycleStart) / cyclePeriod);
+        const wave = (Math.sin(phase * Math.PI * 2 - Math.PI / 2) + 1) / 2;
+        if (wave < 0.2 && prevWave >= 0.2) canTap = true;
+        prevWave = wave;
+        // Map orb diameter (96px * scale) vs targetPx
+        const maxScale = (targetPx + 14) / 96;
+        currentScale = 0.68 + wave * (maxScale - 0.68);
+        const orb = document.getElementById('snailOrb');
+        if (orb) orb.style.transform = `scale(${currentScale.toFixed(3)})`;
+        rafId = requestAnimationFrame(animate);
+      }
+      rafId = requestAnimationFrame(animate);
+
+      document.getElementById('snailBtn').onclick = () => {
+        if (!canTap) return;
+        const orbDiam = 96 * currentScale;
+        // Trúng khi đường kính orb chạm sát vòng xanh (trong khoảng targetPx - 24 đến targetPx + 18)
+        if (orbDiam >= targetPx - 26) {
+          canTap = false; hits++;
+          renderDots(hits, maxHits);
+          document.getElementById('raceSnail').style.left = Math.min(82, 6 + (hits / maxHits) * 76) + '%';
+          playTone(659, 0.16);
+          setFeedback('🌟 Cô khen bé rất bình tĩnh!', 'fb-ok');
+          if (hits >= maxHits) winLevel(lvl === 3 ? 3 : 2);
+        } else {
+          stats.impulsiveTaps++; saveStats();
+          playSoftRemind();
+          setFeedback('🐌 Bé chậm lại một chút, đợi hình tròn chạm viền xanh nhé!', 'fb-gentle');
+        }
+      };
+    }
+
+    // --- GAME 2: PHÓNG TÊN LỬA (Hiển thị rõ nổi bật số giây đợi) ---
+    function initRocketGame(lvl) {
+      document.getElementById('arenaTitle').textContent = '🚀 Phóng Tên Lửa';
+      const secList = [5, 7, 10];
+      const total = secList[lvl - 1];
+      setVoicePrompt(`Màn ${lvl}! Cô và bé cùng hít thở và đợi ${total} giây để nạp đầy tên lửa nhé!`);
+      let left = total, ready = false;
+      renderDots(0, 1);
+      document.getElementById('arenaBody').innerHTML = `
+        <div class="wait-banner">⏳ CẦN ĐỢI: <span style="font-size:1.45rem; color:#B45309;">${total} GIÂY</span></div>
+        <div class="rocket-stage">
+          <div class="fuel-bar-wrap"><div id="fuelFill" class="fuel-fill"></div></div>
+          <div id="breathOrb" class="breath-orb">
+            <span id="rocketIcon" style="font-size:52px;">🚀</span>
+            <span id="rocketSec" style="font-size:1.85rem; font-weight:900; color:#0369A1;">${left}s</span>
+            <span id="breathCue" style="font-size:0.88rem; font-weight:800; color:#0284C7;">🌬️ Hít vào...</span>
+          </div>
+        </div>
+        <button class="btn btn-amber" id="launchBtn" style="min-width:250px;">⏳ ĐANG NẠP NĂNG LƯỢNG...</button>
+      `;
+      setFeedback(`🌬️ Bé giữ tay ngoan, đợi đủ ${total} giây cùng cô nào...`);
+      setTimeout(() => { const o = document.getElementById('breathOrb'); if (o) o.classList.add('inhale'); }, 50);
+
+      const iv = setInterval(() => {
+        left--;
+        const fill = document.getElementById('fuelFill');
+        if (fill) fill.style.height = (((total - left) / total) * 100) + '%';
+        const orb = document.getElementById('breathOrb'), cue = document.getElementById('breathCue');
+        if (orb && cue) {
+          orb.classList.toggle('inhale');
+          cue.textContent = orb.classList.contains('inhale') ? '🌬️ Hít vào...' : '😌 Thở ra...';
+        }
+        const secEl = document.getElementById('rocketSec');
+        if (secEl) secEl.textContent = left > 0 ? `${left}s` : 'ĐẦY RỒI!';
+        if (left <= 0) {
+          clearInterval(iv); ready = true;
+          const btn = document.getElementById('launchBtn');
+          if (btn) { btn.className = 'btn btn-green'; btn.textContent = '🚀 PHÓNG TÊN LỬA!'; }
+          playTone(784, 0.2);
+          setFeedback('✨ Đầy bình rồi! Bé bấm phóng ngay nhé!', 'fb-ok');
+          speak('Đầy bình rồi! Bé bấm phóng tên lửa nào!');
+        }
+      }, 1000);
+      activeTimers.push(iv);
+
+      document.getElementById('launchBtn').onclick = () => {
+        if (!ready) {
+          stats.impulsiveTaps++; saveStats();
+          playSoftRemind();
+          setFeedback('⏳ Tên lửa chưa đầy bình, bé đợi thêm chút cùng cô nhé!', 'fb-gentle');
+        } else {
+          ready = false; renderDots(1, 1);
+          document.getElementById('rocketIcon').classList.add('rocket-fly');
+          winLevel(lvl === 3 ? 3 : 2);
+        }
+      };
+    }
+
+    // --- GAME 3: ĐÈN GIAO THÔNG (Mọi màn đều xen kẽ Xanh & Đỏ, nâng level tăng số lần đổi) ---
+    function initTrafficGame(lvl) {
+      document.getElementById('arenaTitle').textContent = '🚦 Đèn Giao Thông';
+      const pairs = lvl + 1; // L1: 4 lượt (2X+2Đ), L2: 6 lượt (3X+3Đ), L3: 8 lượt (4X+4Đ)
+      const seq = [...Array(pairs).fill(true), ...Array(pairs).fill(false)].sort(() => Math.random() - 0.5);
+      const maxTurns = seq.length;
+      setVoicePrompt(`Màn ${lvl}! Đèn xanh bé bấm chạy, đèn đỏ bé dừng tay lại nhé!`);
+      let turn = 0, isGo = true, locked = false, shownAt = 0;
+      renderDots(0, maxTurns);
+      document.getElementById('arenaBody').innerHTML = `
+        <div class="road-track"><div id="roadCar" class="road-car">🚗</div><div class="race-flag" style="top:4px;">🏁</div></div>
+        <div class="traffic-layout">
+          <div class="traffic-pole"><div id="lampRed" class="lamp red"></div><div id="lampGreen" class="lamp green"></div></div>
+          <div id="signalCard" class="signal-card">🚗</div>
+        </div>
+        <button class="btn btn-green" id="goBtn" style="min-width:240px; font-size:1.25rem; margin-top:10px;">🚗 ĐI THÔI!</button>
+      `;
+
+      function nextTurn() {
+        if (turn >= maxTurns) { winLevel(lvl === 3 ? 3 : 2); return; }
+        turn++; locked = true;
+        const r = document.getElementById('lampRed'), g = document.getElementById('lampGreen'), card = document.getElementById('signalCard');
+        // Nháy tắt đèn 240ms trước mỗi lượt mới để bé nhận biết rõ kể cả khi 2 lần cùng màu
+        r.classList.remove('on'); g.classList.remove('on');
+        card.className = 'signal-card'; card.textContent = '⏳';
+        card.style.transform = 'scale(0.92)';
+
+        activeTimers.push(setTimeout(() => {
+          if (currentGame !== 3) return;
+          isGo = seq[turn - 1];
+          locked = false;
+          shownAt = performance.now();
+          card.style.transform = 'scale(1.06)';
+          setTimeout(() => { if (card) card.style.transform = 'scale(1)'; }, 180);
+          playTone(440, 0.08);
+          if (isGo) {
+            r.classList.remove('on'); g.classList.add('on');
+            card.className = 'signal-card go'; card.textContent = '🚗';
+            setFeedback('🟢 Đèn Xanh! Bé bấm ĐI THÔI!');
+          } else {
+            g.classList.remove('on'); r.classList.add('on');
+            card.className = 'signal-card stop'; card.textContent = '✋';
+            setFeedback('🔴 Đèn Đỏ! Bé phanh tay lại, không bấm nhé!');
+            const waitMs = (stats.difficulty === 'easy' ? 2200 : 1800) - (lvl - 1) * 140;
+            activeTimers.push(setTimeout(() => {
+              if (!locked && currentGame === 3) {
+                locked = true; renderDots(turn, maxTurns);
+                document.getElementById('roadCar').style.left = (6 + (turn / maxTurns) * 76) + '%';
+                playTone(659, 0.16);
+                setFeedback('👏 Cô khen bé dừng tay rất đúng lúc!', 'fb-ok');
+                activeTimers.push(setTimeout(nextTurn, 780));
+              }
+            }, waitMs));
+          }
+        }, 240));
+      }
+
+      document.getElementById('goBtn').onclick = () => {
+        if (locked) return; locked = true;
+        if (isGo) {
+          const rt = Math.round(performance.now() - shownAt);
+          stats.rtSum += rt; stats.rtCount += 1; saveStats();
+          renderDots(turn, maxTurns);
+          document.getElementById('roadCar').style.left = (6 + (turn / maxTurns) * 76) + '%';
+          playTone(587, 0.14);
+          setFeedback(`👍 Chuẩn rồi bé ơi! (${rt} ms)`, 'fb-ok');
+          activeTimers.push(setTimeout(nextTurn, 700));
+        } else {
+          stats.impulsiveTaps++; saveStats();
+          playSoftRemind(); renderDots(turn, maxTurns);
+          setFeedback('🛑 Đèn đỏ mà! Lượt sau bé phanh tay lại nhé!', 'fb-gentle');
+          activeTimers.push(setTimeout(nextTurn, 1100));
+        }
+      };
+      nextTurn();
+    }
+
+    // --- GAME 4: THÁM TỬ KÍNH LÚP (Mỗi màn 1 đối tượng tìm khác nhau: Sao -> Táo -> Cá) ---
+    function initDetectiveGame(lvl) {
+      document.getElementById('arenaTitle').textContent = '🔍 Thám Tử Kính Lúp';
+      const levels = [
+        { icon: '⭐', name: 'Ngôi Sao', count: 2, size: 3, decoys: ['🍎', '🚗', '🎈', '🐟', '🍀'] },
+        { icon: '🍎', name: 'Quả Táo', count: 3, size: 3, decoys: ['⭐', '🚗', '🎈', '🐟', '🍀'] },
+        { icon: '🐟', name: 'Bạn Cá', count: 4, size: 4, decoys: ['⭐', '🍎', '🚗', '🎈', '🍀'] }
+      ];
+      const cfg = levels[lvl - 1];
+      setVoicePrompt(`Màn ${lvl}! Bé hãy tinh mắt tìm giúp cô đủ ${cfg.count} ${cfg.name} nhé!`);
+      renderDots(0, cfg.count);
+
+      let items = Array(cfg.count).fill(cfg.icon);
+      while (items.length < cfg.size * cfg.size) {
+        items.push(cfg.decoys[Math.floor(Math.random() * cfg.decoys.length)]);
+      }
+      items.sort(() => Math.random() - 0.5);
+      let found = 0;
+
+      document.getElementById('arenaBody').innerHTML = `
+        <div class="target-slots">
+          ${Array.from({ length: cfg.count }, (_, i) => `<div class="t-slot" id="ts_${i}">${cfg.icon}</div>`).join('')}
+        </div>
+        <div class="detective-grid" style="grid-template-columns: repeat(${cfg.size}, 74px);">
+          ${items.map((ic, idx) => `<button class="d-tile" data-ic="${ic}" id="cell_${idx}">${ic}</button>`).join('')}
+        </div>
+      `;
+      setFeedback(`👀 Bé tìm đủ ${cfg.count} ${cfg.name} ${cfg.icon} giúp cô nào!`);
+      items.forEach((_, idx) => {
+        const btn = document.getElementById(`cell_${idx}`);
+        btn.onclick = () => {
+          if (btn.classList.contains('found')) return;
+          if (btn.dataset.ic === cfg.icon) {
+            btn.classList.add('found');
+            document.getElementById(`ts_${found}`).classList.add('lit');
+            found++; renderDots(found, cfg.count);
+            playTone(659 + found * 80, 0.15);
+            setFeedback(`✨ Giỏi quá! Bé tìm đúng ${cfg.name} rồi!`, 'fb-ok');
+            if (found >= cfg.count) winLevel(lvl === 3 ? 3 : 2);
+          } else {
+            playSoftRemind();
+            setFeedback(`🔍 Hình này chưa phải ${cfg.name}, bé tìm tiếp nhé!`, 'fb-gentle');
+          }
+        };
+      });
+    }
+
+    // --- GAME 5: HOẠT ĐỘNG 3 BƯỚC ---
+    function initScheduleGame(lvl) {
+      document.getElementById('arenaTitle').textContent = '🧩 Hoạt Động 3 Bước';
+      setVoicePrompt(`Màn ${lvl}! Bé hãy chọn tranh theo đúng thứ tự một, hai, ba giúp cô nhé!`);
+      const sets = [
+        [
+          { step: 1, icon: '🛏️', label: 'Thức dậy' },
+          { step: 2, icon: '🪥', label: 'Đánh răng' },
+          { step: 3, icon: '🎒', label: 'Đi học' }
+        ],
+        [
+          { step: 1, icon: '🧸', label: 'Chơi xong' },
+          { step: 2, icon: '🧺', label: 'Cất đồ chơi' },
+          { step: 3, icon: '🙌', label: 'Rửa tay' }
+        ],
+        [
+          { step: 1, icon: '🧼', label: 'Rửa tay' },
+          { step: 2, icon: '🍚', label: 'Ăn cơm' },
+          { step: 3, icon: '😴', label: 'Ngủ trưa' }
+        ]
+      ];
+      const chosen = sets[lvl - 1];
+      const shuffled = [...chosen].sort(() => Math.random() - 0.5);
+      let nextStep = 1;
+      renderDots(0, 3);
+      document.getElementById('arenaBody').innerHTML = `
+        <div class="seq-slots">
+          <div class="seq-box" id="slot_1"><span style="font-size:26px;">1️⃣</span>Bước 1</div>
+          <span class="seq-arrow">➡️</span>
+          <div class="seq-box" id="slot_2"><span style="font-size:26px;">2️⃣</span>Bước 2</div>
+          <span class="seq-arrow">➡️</span>
+          <div class="seq-box" id="slot_3"><span style="font-size:26px;">3️⃣</span>Bước 3</div>
+        </div>
+        <div class="seq-choices">
+          ${shuffled.map((c, i) => `
+            <button class="seq-card" id="scard_${i}" onclick="pickSchedule(${c.step}, ${i}, '${c.icon}', '${c.label}')">
+              <span style="font-size:48px;">${c.icon}</span>
+              <span>${c.label}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      setFeedback('🧩 Việc nào bé làm đầu tiên nhỉ?');
+      window.pickSchedule = (step, idx, icon, label) => {
+        if (step === nextStep) {
+          const slot = document.getElementById(`slot_${nextStep}`);
+          slot.classList.add('filled');
+          slot.innerHTML = `<span style="font-size:44px;">${icon}</span><span>${nextStep}. ${label}</span>`;
+          document.getElementById(`scard_${idx}`).classList.add('used');
+          renderDots(nextStep, 3);
+          playTone(587 + nextStep * 70, 0.15);
+          nextStep++;
+          if (nextStep > 3) winLevel(lvl === 3 ? 3 : 2);
+          else setFeedback('👍 Đúng rồi! Bước tiếp theo là gì nào bé?', 'fb-ok');
+        } else {
+          playSoftRemind();
+          setFeedback('🤔 Bé thử nghĩ xem mình cần làm việc gì trước nhé!', 'fb-gentle');
+        }
+      };
+    }
+
+    // --- PER-GAME INTRO & DASHBOARD ---
+    let introTargetGameId = 0;
+    function openGameIntro(gameId) {
+      const g = GAME_INTROS[gameId];
+      if (!g) return;
+      introTargetGameId = gameId;
+      document.getElementById('introModalTitle').textContent = g.title;
+      document.getElementById('guideContent').innerHTML = `
+        <div class="guide-item">
+          <h4>1. Giới thiệu bài tập &amp; Cơ chế thực hiện</h4>
+          <p>${g.intro}</p>
+        </div>
+        <div class="guide-item">
+          <h4>2. Mục tiêu can thiệp cho trẻ ADHD (4–6 tuổi)</h4>
+          <p>${g.goal}</p>
+        </div>
+        <div class="guide-item">
+          <h4>3. Tích hợp mô hình can thiệp</h4>
+          <p>${g.models}</p>
+        </div>
+        <div class="guide-item" style="margin-bottom:0;">
+          <h4>4. Lưu ý đạo đức &amp; Đánh giá</h4>
+          <p>${g.ethics}</p>
+        </div>
+      `;
+      const playBtn = document.getElementById('introPlayBtn');
+      playBtn.classList.toggle('hidden', currentGame === gameId);
+      document.getElementById('guideModal').classList.remove('hidden');
+    }
+    function playFromIntro() {
+      const id = introTargetGameId;
+      closeModals();
+      if (id) startGame(id, 1);
+    }
+
+    function openDashboard() {
+      renderDashboard();
+      document.getElementById('dashModal').classList.remove('hidden');
+    }
+    function closeModals() {
+      document.getElementById('dashModal').classList.add('hidden');
+      document.getElementById('guideModal').classList.add('hidden');
+    }
+    function renderDashboard() {
+      document.getElementById('stStars').textContent = stats.stars;
+      document.getElementById('stDone').textContent = stats.completed;
+      document.getElementById('stImpulse').textContent = stats.impulsiveTaps;
+      document.getElementById('stRt').textContent = stats.rtCount ? Math.round(stats.rtSum / stats.rtCount) : '-';
+      document.getElementById('diffEasyBtn').className = stats.difficulty === 'easy' ? 'btn btn-green' : 'btn btn-soft';
+      document.getElementById('diffMedBtn').className = stats.difficulty === 'medium' ? 'btn btn-green' : 'btn btn-soft';
+    }
+    function setDifficulty(d) { stats.difficulty = d; saveStats(); renderDashboard(); }
+    function setSessionMinutes(m) { sessionLimitMins = m; sessionSeconds = m * 60; closeModals(); }
+    function resetStats() { stats = { ...DEFAULT_STATS }; saveStats(); renderDashboard(); }
+  </script>
+</body>
+</html>
